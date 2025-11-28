@@ -1,0 +1,403 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: #e74c3c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 游戏容器布局 */
+.game-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* 游戏板样式 */
+.game-board {
+    background-color: #34495e;
+    border: 3px solid #3498db;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#board {
+    width: 240px;
+    height: 480px;
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-gap: 1px;
+    background-color: #2c3e50;
+}
+
+/* 方块单元样式 */
+.cell {
+    width: 23px;
+    height: 23px;
+    background-color: #34495e;
+    border-radius: 2px;
+}
+
+/* 行消除动画 */
+.cell.clear-line {
+    animation: lineClear 0.3s ease-in-out;
+}
+
+@keyframes lineClear {
+    0% {
+        transform: scale(1);
+        background-color: inherit;
+    }
+    50% {
+        transform: scale(1.2);
+        background-color: #f1c40f;
+        box-shadow: 0 0 10px #f1c40f;
+    }
+    100% {
+        transform: scale(0);
+        background-color: #e74c3c;
+    }
+}
+
+/* 方块颜色 */
+.cell.I { background-color: #00ffff; } /* 青色 */
+.cell.J { background-color: #0000ff; } /* 蓝色 */
+.cell.L { background-color: #ffa500; } /* 橙色 */
+.cell.O { background-color: #ffff00; } /* 黄色 */
+.cell.S { background-color: #00ff00; } /* 绿色 */
+.cell.T { background-color: #800080; } /* 紫色 */
+.cell.Z { background-color: #ff0000; } /* 红色 */
+.cell.empty { background-color: #34495e; }
+.cell.filled { background-color: #7f8c8d; }
+
+/* 游戏信息区域 */
+.game-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 200px;
+}
+
+/* 得分显示 */
+.score-container {
+    background-color: #34495e;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.info-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item label {
+    color: #95a5a6;
+}
+
+.info-item div {
+    font-weight: bold;
+    color: #ecf0f1;
+    font-size: 1.3rem;
+}
+
+/* 下一个方块预览 */
+.next-piece {
+    background-color: #34495e;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.next-piece label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #95a5a6;
+}
+
+#nextPiece {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 1px;
+    background-color: #2c3e50;
+}
+
+#nextPiece .cell {
+    width: 29px;
+    height: 29px;
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+button {
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background-color: #3498db;
+    color: white;
+}
+
+button:hover:not(:disabled) {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background-color: #7f8c8d;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* 操作说明 */
+.instructions {
+    background-color: #34495e;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.instructions h3 {
+    margin-bottom: 10px;
+    color: #e74c3c;
+}
+
+.instructions p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #95a5a6;
+}
+
+/* 游戏结束遮罩 */
+.game-over-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    display: none;
+}
+
+.game-over-content {
+    background-color: #34495e;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.game-over-content h2 {
+    color: #e74c3c;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.game-over-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    color: #ecf0f1;
+}
+
+.game-over-content span {
+    font-weight: bold;
+    color: #3498db;
+    font-size: 1.5rem;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 700px) {
+    .game-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    #board {
+        width: 200px;
+        height: 400px;
+    }
+    
+    .cell {
+        width: 19px;
+        height: 19px;
+    }
+    
+    #nextPiece {
+        width: 100px;
+        height: 100px;
+    }
+    
+    #nextPiece .cell {
+        width: 24px;
+        height: 24px;
+    }
+    
+    /* 移动设备触摸控制样式 */
+    .mobile-controls {
+        margin-top: 20px;
+        width: 100%;
+        max-width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .control-row {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+        width: 100%;
+    }
+    
+    .control-btn {
+        width: 70px;
+        height: 70px;
+        font-size: 1.5rem;
+        margin: 0 5px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .control-btn:active {
+        background-color: #2980b9;
+        transform: scale(0.95);
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* 游戏开始倒计时样式 */
+    #countdownNumber {
+        font-size: 5rem;
+        color: #3498db;
+        animation: pulse 1s infinite;
+    }
+    
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        50% {
+            transform: scale(1.2);
+            opacity: 0.8;
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+/* 键盘样式（仅在移动设备上显示） */
+.mobile-controls {
+    display: none;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .mobile-controls {
+        display: block;
+    }
+    
+    .control-row {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .control-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+        background-color: #3498db;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        cursor: pointer;
+    }
+}
+
+/* 动画效果 */
+@keyframes tetrisClear {
+    0% { background-color: #ecf0f1; transform: scale(1.1); }
+    100% { background-color: transparent; transform: scale(1); }
+}
+
+.clear-line {
+    animation: tetrisClear 0.3s ease-out;
+}
